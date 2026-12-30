@@ -255,3 +255,9 @@ canvas.water{transition:transform .9s var(--ease)}
 #end .wrap canvas.sheet{display:none}
 #service canvas + a{border:0}
 @media(max-width:860px){#mine{display:none}}
+
+/* welcome headline: playbook type scale (56 / 28 display, 20 / 16 text), left aligned */
+#heroCopy h1{font-family:Anybody,sans-serif;font-weight:800;font-size:clamp(28px,4.2vw,56px);line-height:1.05;letter-spacing:-.015em}
+#heroCopy p.question{margin:14px 0 0;font:600 20px/1.4 Barlow,sans-serif;max-width:none}
+#picks{margin-top:16px}
+@media(max-width:860px){#heroCopy p.question{font-size:16px;margin-top:10px}#picks{margin-top:14px}}

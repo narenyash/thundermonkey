@@ -1,9 +1,8 @@
 // Moving light on shallow water. One small seamless tile is drawn on the GPU,
 // then copied into every registered canvas that is on screen.
 const targets = new Map();   // canvas -> 'water' (product tile) or 'sheet' (section background)
-let still = false, started = false;
+let started = false;
 
-export const setWaterStill = value => { still = value; };
 export function addWater(canvas, kind) {
   targets.set(canvas, kind);
   start();
@@ -43,7 +42,7 @@ function start() {
   const frame = now => {
     requestAnimationFrame(frame);
     if (document.hidden || now - last < 40) return;          // 25 frames a second is plenty for water
-    if (!still) t += Math.min(80, now - last) / 1000 * 0.7;
+    t += Math.min(80, now - last) / 1000 * 0.7;
     last = now;
     gl.uniform1f(time, t); gl.drawArrays(gl.TRIANGLES, 0, 3);
     let n = 0;

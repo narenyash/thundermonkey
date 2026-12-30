@@ -8,7 +8,8 @@ export default function Hero({ refs, onPick }) {
       <div className="stage">
         <video id="heroVid" ref={refs.video} muted loop playsInline preload="auto" aria-hidden="true" />
         <div id="heroCopy" ref={refs.copy}>
-          <h1><span><em>What brings you</em></span><span><em>to the water?</em></span></h1>
+          <h1><span><em>Hello champion,</em></span><span><em>welcome to ThunderMonkey</em></span></h1>
+          <p className="question">What brings you to the water?</p>
           <div id="picks" role="group" aria-label="Choose what brings you here">
             {Object.entries(PEOPLE).map(([k, p]) => (
               <button key={k} aria-pressed={chosen && k === who} onClick={() => onPick(k)}><b>{p.pick}</b><small>{p.sub}</small></button>

@@ -11,16 +11,13 @@ import Schools from './components/Schools.jsx';
 import Footer from './components/Footer.jsx';
 import EnquiryList from './components/EnquiryList.jsx';
 import { useOceanScroll } from './hooks/useOceanScroll.js';
-import { useOceanSound } from './hooks/useOceanSound.js';
-import { setWaterStill } from './engine/water.js';
 import { useShop } from './ShopContext.jsx';
 import { media, wa } from './lib/format.js';
 
 export default function App() {
-  const { who, person, chosen, choose, calm, setCalm, paused, setPaused } = useShop();
-  const sound = useOceanSound();
+  const { who, person, chosen, choose } = useShop();
   // the logo screen shows on the first visit only
-  const [skipLoader] = useState(() => { try { return calm || !!sessionStorage.getItem('tm-seen'); } catch { return calm; } });
+  const [skipLoader] = useState(() => { try { return !!sessionStorage.getItem('tm-seen'); } catch { return false; } });
   const [loading, setLoading] = useState(!skipLoader);
   const [ready, setReady] = useState(skipLoader);
 
@@ -30,15 +27,12 @@ export default function App() {
     film: useRef(null), end: useRef(null), mine: useRef(null),
   };
   const stable = useRef(refs).current;
-  const world = useOceanScroll(stable, { calm, paused, chosen, audio: sound.audio });
+  useOceanScroll(stable, { chosen });
 
   useEffect(() => {
-    document.body.classList.toggle('calm', calm);
-    document.body.classList.toggle('still', paused);
     document.body.classList.toggle('ready', ready);
     document.body.dataset.who = who;
-    setWaterStill(paused || calm);
-  }, [calm, paused, ready, who]);
+  }, [ready, who]);
 
   useEffect(() => {
     try { sessionStorage.setItem('tm-seen', '1'); } catch {}
@@ -51,10 +45,9 @@ export default function App() {
   function pick(k) {
     choose(k);
     const go = () => scrollTo({
-      top: calm ? document.getElementById('boards').offsetTop : (stable.dive.current.offsetHeight - innerHeight) * 0.93,
+      top: (stable.dive.current.offsetHeight - innerHeight) * 0.93,
       behavior: 'instant',
     });
-    if (calm) { requestAnimationFrame(go); return; }
     const w = stable.wipe.current;                       // a wave crosses the screen
     w.classList.remove('run'); void w.offsetWidth; w.classList.add('run');
     setTimeout(go, 520);
@@ -87,18 +80,9 @@ export default function App() {
 
       <div id="mine" ref={stable.mine} hidden>
         <span>You are here for {person.chip}</span>
-        <button onClick={() => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' })}>Change</button>
+        <button onClick={() => scrollTo({ top: 0, behavior: 'smooth' })}>Change</button>
       </div>
       <EnquiryList />
-      {calm && (
-        <button id="full" className="btn main" onClick={() => { setCalm(false); setPaused(false); world.current && world.current.resize(); }}>
-          Play video and animation
-        </button>
-      )}
-      <div className="controls">
-        <button id="sound" onClick={sound.toggle}>{sound.on ? 'Sound off' : 'Sound on'}</button>
-        <button id="pause" onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
-      </div>
       <a className="whatsapp" id="wa" href={wa(`Hi ThunderMonkey, I am ${person.chip}. ${person.cta}.`)} aria-label="Chat on WhatsApp">WhatsApp</a>
     </>
   );

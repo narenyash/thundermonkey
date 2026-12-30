@@ -4,14 +4,12 @@ import { PEOPLE } from './data/content.js';
 const Shop = createContext(null);
 export const useShop = () => useContext(Shop);
 
-/* Who the visitor is, their enquiry list, and the motion settings. */
+/* Who the visitor is and their enquiry list. */
 export function ShopProvider({ children }) {
   const [who, setWho] = useState('learn');
   const [chosen, setChosen] = useState(false);
   const [list, setList] = useState([]);
   const [listOpen, setListOpen] = useState(false);
-  const [calm, setCalm] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [paused, setPaused] = useState(calm);
 
   const value = useMemo(() => {
     // qty replaces the current quantity; zero or less removes the item
@@ -22,10 +20,10 @@ export function ShopProvider({ children }) {
         : [...items, { name, price, qty }];
     });
     return {
-      who, person: PEOPLE[who], chosen, list, setQty, listOpen, setListOpen, calm, setCalm, paused, setPaused,
+      who, person: PEOPLE[who], chosen, list, setQty, listOpen, setListOpen,
       choose: k => { setWho(k); setChosen(true); },
     };
-  }, [who, chosen, list, listOpen, calm, paused]);
+  }, [who, chosen, list, listOpen]);
 
   return <Shop.Provider value={value}>{children}</Shop.Provider>;
 }

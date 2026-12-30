@@ -6,11 +6,11 @@ import { clamp } from '../lib/format.js';
 
 /* The 3D board turns to show each part as the visitor scrolls. */
 export default function BoardGuide() {
-  const { who, person, calm, paused } = useShop();
+  const { who, person } = useShop();
   const [part, setPart] = useState(0);
   const section = useRef(null), canvas = useRef(null), box = useRef(null), line = useRef(null), dot = useRef(null), engine = useRef(null);
   const live = useRef({});
-  live.current = { who, calm, paused };
+  live.current = { who };
 
   useEffect(() => {
     if (engine.current === null) {
@@ -26,16 +26,16 @@ export default function BoardGuide() {
       const p = clamp(-r.top / Math.max(1, r.height - vh));
       const i = Math.min(3, Math.floor(p * 4)), P = PARTS[i], wide = W > 860;
       setPart(i);
-      const { who, calm, paused } = live.current;
-      const k = calm ? 1 : Math.min(1, dt * 5);
+      const { who } = live.current;
+      const k = Math.min(1, dt * 5);
       for (const key of ['tip', 'roll', 'lean', 'zoom']) view[key] += (P.view[key] - view[key]) * k;
       engine.current.setShape(who);
-      const sway = paused ? 0 : Math.sin(clock * 0.9) * 0.07;
+      const sway = Math.sin(clock * 0.9) * 0.07;
       const q = engine.current.render({
         ...view,
         roll: view.roll + sway + (i === 2 ? 0 : (p * 4 % 1) * 0.35),
         x: wide ? 0.85 : 0,
-        y: wide ? (paused ? 0 : Math.sin(clock * 1.4) * 0.07) : 0.55,
+        y: wide ? Math.sin(clock * 1.4) * 0.07 : 0.55,
       }, P.anchor);
       if (!q) return;
       const pr = box.current.getBoundingClientRect(), top = r.top < 0 ? Math.min(0, r.bottom - vh) : r.top;

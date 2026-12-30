@@ -15,7 +15,7 @@ Or in a terminal:
 | `src/App.jsx` | Page order |
 | `src/components/` | One file per section |
 | `src/ShopContext.jsx` | Visitor choice, enquiry list, motion settings |
-| `src/hooks/` | Scroll animation and sound |
+| `src/hooks/` | Scroll animation |
 | `src/engine/` | 3D sea, 3D board and water (plain JavaScript) |
 | `src/data/` | Products, prices and wording |
 | `src/styles/` | `base.css`, then `premium.css` on top |

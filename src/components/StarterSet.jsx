@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Photo from './Photo.jsx';
 import Water from './Water.jsx';
+import BoardFinder from './BoardFinder.jsx';
 import LazyVideo from './LazyVideo.jsx';
 import { boardImage } from './ProductCard.jsx';
 import { BOARDS, KIT } from '../data/shop.js';
@@ -54,9 +55,12 @@ export default function StarterSet({ filmRef }) {
   const { who, person } = useShop();
   return (
     <section id="deal">
-      <div className="film" ref={filmRef}>
-        <LazyVideo name="close" />
-        <p id="filmLine">{person.film}</p>
+      <div className="duo">
+        <div className="film" ref={filmRef}>
+          <LazyVideo name="close" />
+          <p id="filmLine">{person.film}</p>
+        </div>
+        <BoardFinder key={who} />
       </div>
       <div className="wrap">
         <Water />
