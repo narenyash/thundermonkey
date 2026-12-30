@@ -1,0 +1,257 @@
+/* premium pass: words and photographs, square edges, hairlines, one accent */
+:root{--deep:#061A27;--paper:#F5F5F3;--ink:#141414;--tile:#EFEFEC;--line:rgba(20,20,20,.16);--gap:clamp(72px,9vw,128px)}
+body{font-size:16px;line-height:1.6}
+h1,h2,h3,h1 span,.sum b{font-weight:700}
+h1,h2{letter-spacing:-.015em;line-height:1.04}
+#heroCopy h1{font-size:clamp(40px,5.6vw,92px)}
+#diveLine h2{font-size:clamp(36px,4.8vw,72px)}
+#path h2,#boards h2,#trust h2,#proof h2,#finder h2,#journey h2,#setTitle{font-size:clamp(30px,3.6vw,52px)}
+h3{font-size:19px;line-height:1.25}
+*,*::before,*::after{border-radius:0!important;text-shadow:none!important}
+.btn{font-size:14px;font-weight:600;letter-spacing:.02em;min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 26px;box-shadow:none}
+.btn.wa{background:none;border:1px solid var(--ink);color:var(--ink)}
+header nav a{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+header .brand img{height:52px}
+
+/* hero choices: an index, not four boxes */
+#picks{grid-template-columns:1fr;gap:0;max-width:460px;margin-top:28px;border-top:1px solid rgba(255,255,255,.35)}
+#picks button{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.35);backdrop-filter:none;padding:13px 0!important;color:#fff;transition:padding .35s var(--ease),border-color .3s,opacity .6s,transform .6s}
+#picks button::before{display:none}
+#picks button:hover,#picks button[aria-pressed=true]{color:#fff;border-bottom-color:var(--yellow);padding-left:10px!important}
+#picks b{font:600 18px/1.3 Barlow,sans-serif}
+#picks small{display:block!important;font-size:13px;opacity:.7;grid-column:2;grid-row:1}
+#picks em{display:none}
+p.trust{border:0;padding:0;font-weight:400;opacity:.85}
+
+/* floating controls */
+.whatsapp{width:auto;height:44px;padding:0 20px;background:var(--paper);color:var(--ink);display:flex;align-items:center;font-weight:600;font-size:14px;box-shadow:none;animation:none}
+.whatsapp::before,.whatsapp::after{display:none}
+.controls button{font-size:12px;background:rgba(6,26,39,.6)}
+#listBtn{box-shadow:none;bottom:74px;font-weight:600;font-size:14px;padding:9px 10px 9px 20px}
+#mine{box-shadow:none;font-weight:600}
+
+/* buying set */
+#deal,#path,#finder{background:var(--paper);color:var(--ink)}
+#deal,#path,#finder,#boards,#trust{padding:var(--gap) 0}
+#proof{background:#fff;color:var(--ink)}
+.promise{border-bottom:1px solid var(--line);font-weight:400;font-size:13px;letter-spacing:.12em;text-transform:uppercase;gap:10px 48px;padding-bottom:18px;margin-bottom:56px}
+.dealgrid{grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.film{aspect-ratio:4/5;min-height:0;max-height:760px;width:100%}
+.film p{font-size:clamp(22px,2.2vw,32px);font-weight:700}
+#setNote{margin:12px 0 28px;opacity:.75}
+#setItems{gap:0;border-top:1px solid var(--line)}
+.item{background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;gap:20px}
+.item:hover{transform:none;background:rgba(20,20,20,.03)}
+.item[aria-pressed=false]{border-color:var(--line);opacity:.4}
+.item::before{content:"";width:18px;height:18px;flex:none;border:1px solid var(--ink)}
+.item[aria-pressed=true]::before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+.thumb{width:64px;height:80px;background:var(--tile)}
+.thumb:not(:has(img)),.thumb:has(img.missing){display:none}
+.thumb img{background:var(--tile);mix-blend-mode:multiply;padding:4px}
+.what b{font-weight:600}.what small{opacity:.65}
+.cost{font-weight:400}
+.sum{border-top:0;font-weight:400;margin:24px 0}
+.sum b{color:var(--ink);font-size:32px}
+.buy{margin-top:var(--gap);gap:32px;border:0}
+.buy li{background:none;padding:18px 0 0;border-top:1px solid var(--ink)}
+.buy li::after{display:none}
+.buy b{font:600 17px Barlow,sans-serif}.buy span{opacity:.7}
+
+/* product tiles */
+.grid{gap:40px 16px}
+.card,.card:hover{background:none;color:inherit;padding:0;gap:4px;box-shadow:none;transform:none}
+.card .shot{aspect-ratio:4/5;height:auto;background:var(--tile);padding:7%;margin-bottom:12px}
+.card .shot img{width:100%;height:100%}
+.card:hover .shot img{transform:scale(1.04)}
+.card h3{font:600 16px/1.35 Barlow,sans-serif}
+.card .price{color:inherit;font-weight:400;font-size:15px}
+.card dl{font-size:13px;opacity:.65;display:flex;flex-wrap:wrap;gap:0 14px}
+.card dl div{border:0;padding:0;gap:0}
+.card dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.card dd{font-weight:400}
+.card p:not(.price){font-size:14px;opacity:.7}
+.card .row{justify-content:flex-start;gap:22px;margin-top:10px}
+.card .btn,.card .btn.main,.card .btn.added{min-height:0;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;padding:0 0 2px;font-size:13px;align-self:flex-start;margin-top:10px}
+.card .row .btn{margin-top:0}
+.card a{color:inherit;font-weight:400;opacity:.65;font-size:13px}
+.tag{background:none;color:inherit;padding:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.seg{gap:0 28px;border-bottom:1px solid rgba(128,128,128,.35)}
+.seg button,.seg [aria-pressed=true]{background:none;border:0;border-bottom:2px solid transparent;color:inherit;padding:10px 0;font-weight:400;font-size:14px}
+.seg [aria-pressed=true]{border-bottom-color:currentColor;font-weight:600}
+.budget button{border:1px solid var(--line);font-weight:400}
+.budget [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* visitor tools */
+.choice{background:none;color:var(--ink);padding:0;border:0}
+.choice ul{list-style:none;padding:0;gap:0}
+.choice li{border-top:1px solid var(--line);padding:12px 0}
+.chips span{background:none;border-top:1px solid var(--line);padding:12px 24px 0 0}
+.chips button,.chips button.added{background:none;color:var(--ink);font-weight:400;font-size:13px}
+.ticks{gap:0;border-top:1px solid var(--line)}
+.ticks label,.ticks label:has(:checked){background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;transform:none}
+.ticks input{width:18px;height:18px;accent-color:var(--ink)}
+.ticks b{font-weight:600}.ticks small{opacity:.65}
+.ring{background:none;width:auto;height:auto}
+.ring b{font-size:88px}
+#path .line,ul.rows li{background:none;border-bottom:1px solid var(--line);padding:14px 0}
+#mix{gap:0}
+#path .count{color:var(--ink);font-size:28px}
+.photo{aspect-ratio:16/9;height:auto}
+.steps li{border-top:1px solid var(--ink)}
+.num{display:none}
+.facts{gap:32px}
+.facts>div{border-top:1px solid rgba(255,255,255,.35)}
+.facts h3[data-icon]{font:600 17px Barlow,sans-serif}
+.facts a{color:inherit;font-weight:400;text-decoration:underline;font-size:14px}
+.people{gap:clamp(32px,6vw,96px);margin-top:var(--gap)}
+.people .pic{aspect-ratio:4/5;height:auto;max-height:680px}
+h2.next{margin-top:var(--gap)}
+#finderCard{box-shadow:none;border:1px solid var(--line)}
+#finderCard .water{display:none}
+fieldset button{font-weight:400}
+.school{border:1px solid var(--line)}
+#list{box-shadow:none}
+.qty button{border-width:1px}
+
+/* 3D board and learning path */
+.ghostword{display:none}
+#part .kicker,.kicker{font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.7}
+#stages article,#stages article.on{background:none;border-top:1px solid rgba(255,255,255,.4);padding:20px 24px 0 0}
+.kit{font-weight:400;color:inherit;opacity:.65}
+
+@media (min-width:861px) and (max-height:760px){#picks button{padding:8px 0!important}#picks{margin-top:18px}p.trust{font-size:13px}}
+@media (max-width:860px){
+  #picks small{display:none!important}#picks button{padding:12px 0!important}
+  .dealgrid{grid-template-columns:1fr}.film{aspect-ratio:4/5}
+  .grid,.grid.three{gap:28px 10px}.card .shot{height:auto}
+  .thumb{width:48px;height:60px}
+  .whatsapp{height:40px;padding:0 14px;font-size:13px}
+  #listBtn{bottom:70px}
+  .promise{flex-direction:column;letter-spacing:.08em;font-size:11px}
+}
+.whatsapp,.btn{text-decoration:none}
+@media (min-width:861px){.card .shot{aspect-ratio:auto;height:min(400px,62vh)}}
+#shelf.grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px}
+#shelf.grid[hidden]{display:none}
+@media (max-width:860px){#shelf.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* the riding film fills the whole screen, edge to edge */
+#deal{padding-top:0}
+#deal .film{width:100%;height:100vh;height:100svh;aspect-ratio:auto;max-height:none;min-height:0;margin-bottom:var(--gap)}
+.film::after{inset:55% 0 0}
+#deal .film p{left:5vw;right:5vw;bottom:8vh;font-size:clamp(32px,5.4vw,84px);line-height:1.05;max-width:14ch}
+.dealgrid{grid-template-columns:minmax(0,760px);justify-content:center}
+.whatsapp,.controls,#listBtn{transition:opacity .3s}
+.cinema .whatsapp,.cinema .controls,.cinema #listBtn{opacity:0;pointer-events:none}
+
+/* ===== built the way the reference shops are built ===== */
+:root{--ink:#0c0c0c;--paper:#fff;--tile:#f3f3f1;--line:rgba(0,0,0,.14)}
+.btn,header nav a,.card h3,.card .price,.card dl,.card .btn,.card a,.seg button,#service b,#tiles i,#bar,.tag,.kicker{text-transform:uppercase;letter-spacing:.13em}
+.btn,.btn.main{font-size:11px;background:var(--ink);color:#fff;border:1px solid var(--ink);min-height:46px}
+.btn.ghost,.btn.wa{background:none;color:inherit;border:1px solid currentColor}
+/* white header, logo sits on it naturally */
+#bar{position:fixed;z-index:52;top:0;left:0;right:0;height:30px;background:var(--ink);color:#fff;font-size:10px;display:grid;place-items:center;text-align:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+header,header.solid{top:30px;background:#fff!important;color:var(--ink);height:64px;backdrop-filter:none;border-bottom:1px solid var(--line);box-shadow:none}
+header.away{transform:translateY(-100px)}
+header nav a{color:var(--ink);font-size:11px}
+header .brand,header .brand img{background:none;padding:0}
+header .brand img{height:46px}
+header .btn.main{min-height:38px;padding:0 20px}
+#menuBtn span{background:var(--ink)}
+header.open nav{background:#fff}
+
+/* hero: one headline, four small buttons, bottom left */
+#heroCopy{top:auto!important;bottom:9vh;left:var(--pad);right:var(--pad)}
+#heroCopy h1{font-size:clamp(34px,4.2vw,68px)}
+#picks{display:flex;flex-wrap:wrap;gap:8px;max-width:none;border:0;margin-top:22px}
+#picks button{display:block;border:1px solid rgba(255,255,255,.8)!important;padding:11px 18px!important}
+#picks button:hover,#picks button[aria-pressed=true]{background:#fff;color:var(--ink);padding:11px 18px!important}
+#picks b{font:600 11px/1.3 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.13em}
+#picks small{display:none!important}
+p.trust{display:none}
+
+/* product row: five across on white */
+#boards{background:#fff!important;color:var(--ink);padding:var(--gap) 0}
+#boards h2{text-align:left}
+#boards .wrap,#boards>.wrap{max-width:none;padding-inline:var(--pad)}
+.seg{border-color:var(--line)}
+.seg button{font-size:11px!important}
+#shelf.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 8px}
+#boards .grid{gap:40px 8px}
+#boards #kit{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{text-align:left}
+.card h3{font:600 11px/1.6 Barlow,sans-serif}
+.card .price{font-size:11px;opacity:.6}
+.card dl{font-size:10px;opacity:.5}
+.card .btn,.card .btn.main,.card .btn.added{font-size:10px}
+.card a{font-size:10px}
+.card p:not(.price){font-size:13px;text-transform:none;letter-spacing:0}
+#more{border-color:var(--ink);color:var(--ink);display:block;margin:40px auto 0}
+#more[hidden]{display:none}
+h2.next{font-size:clamp(24px,2.4vw,36px)!important}
+
+/* film, then the set */
+#deal{background:#fff}
+#deal .film{margin-bottom:var(--gap)}
+.promise,.buy{display:none}
+
+/* two large doors */
+#tiles{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff}
+#tiles a{position:relative;height:min(92vh,820px);overflow:hidden;color:#fff;text-decoration:none}
+#tiles img{width:100%;height:100%;object-fit:cover;object-position:var(--at);transition:transform 1.2s var(--ease)}
+#tiles a:hover img{transform:scale(1.04)}
+#tiles span{position:absolute;inset:auto 0 0;padding:90px 32px 32px;background:linear-gradient(transparent,rgba(0,0,0,.55));display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+#tiles b{font:700 clamp(24px,2.6vw,40px)/1.1 Anybody,sans-serif}
+#tiles i{font-style:normal;font-size:11px;border-bottom:1px solid #fff;padding-bottom:3px}
+
+/* visitor tool only where it adds something: the school fleet */
+#path{display:none;background:var(--tile)}
+body[data-who=school] #path{display:block}
+#journey,#finder,#trust{display:none!important}
+
+/* team rider, full width */
+#rider2{position:relative;height:100svh;overflow:hidden;background:#0c0c0c;color:#fff}
+#rider2 img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+#rider2>div{position:absolute;inset:auto 0 0;padding:160px var(--pad) 8vh;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+#rider2 h2{font-size:clamp(32px,4.2vw,68px);margin-bottom:14px}
+#rider2 p{max-width:56ch;margin-bottom:22px}
+#rider2 .btn{background:#fff;color:var(--ink);border-color:#fff}
+#service{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+#service a{color:inherit;text-decoration:none;padding:44px var(--pad);border-left:1px solid var(--line);display:grid;gap:8px;align-content:start}
+#service a:first-child{border:0}
+#service b{font-size:11px}#service span{font-size:14px;opacity:.65}
+
+/* quiet floating controls */
+.whatsapp{font-size:11px;letter-spacing:.13em;text-transform:uppercase;background:var(--ink);color:#fff;height:40px;right:16px;bottom:16px}
+.controls{display:none}
+.hero-controls .controls{display:flex}
+#listBtn{background:#fff;border:1px solid var(--ink);bottom:64px;right:16px;font-size:11px;text-transform:uppercase;letter-spacing:.13em}
+
+@media (max-width:1100px){#shelf.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+  header,header.solid{height:58px}header .brand img{height:38px}
+  #bar{font-size:9px;letter-spacing:.06em}
+  #heroCopy{bottom:11vh}
+  #picks{display:grid;grid-template-columns:1fr 1fr}
+  #picks button,#picks button:hover,#picks button[aria-pressed=true]{padding:12px 8px!important;text-align:center}
+  #picks b{font-size:10px}
+  #shelf.grid,#boards #kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tiles{grid-template-columns:1fr}#tiles a{height:70svh}
+  #service{grid-template-columns:1fr}#service a{border-left:0;border-top:1px solid var(--line);padding:28px var(--pad)}
+}
+.sum b{font-size:24px}
+
+/* water behind the products and between the pictures */
+canvas.water,canvas.sheet{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+canvas.sheet{opacity:.4;z-index:-1}
+#boards,#deal>.wrap,#service,#proof,#end .wrap,#path{position:relative;isolation:isolate}
+.card .shot,.thumb{position:relative;isolation:isolate}
+.card .shot img,.thumb img{position:relative;z-index:1;mix-blend-mode:multiply;background:transparent!important}
+.thumb img{position:absolute}
+canvas.water{transition:transform .9s var(--ease)}
+.card:hover canvas.water{transform:scale(1.35)}
+#deal>.wrap{max-width:none;padding-inline:var(--pad);padding-bottom:var(--gap);margin-top:calc(var(--gap) * -1);padding-top:var(--gap)}
+#deal{padding-bottom:0!important}
+#end .wrap canvas.sheet{display:none}
+#service canvas + a{border:0}
+@media(max-width:860px){#mine{display:none}}
